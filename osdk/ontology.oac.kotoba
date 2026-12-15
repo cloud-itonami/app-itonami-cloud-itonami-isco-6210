@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6210
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.forestryoperationsisco6210.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6210")
+  (:iri-base "https://itonami.cloud/ns/forestry-operations-isco-6210#")
+
+  (class :forestry-operations-isco-6210/ForestryStand
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-operations-isco-6210/DomainGovernedArtifact])
+    (:primary-key :forestry-operations-isco-6210/standId)
+    (:required [:forestry-operations-isco-6210/standId :forestry-operations-isco-6210/standName :forestry-operations-isco-6210/areaHectares :forestry-operations-isco-6210/dominantSpecies :forestry-operations-isco-6210/terrainClass :forestry-operations-isco-6210/lastSurveyedAt :forestry-operations-isco-6210/surveyComplete :forestry-operations-isco-6210/taskId])
+    (:invariant "No FellingOperation with riskLevel 'high' or 'safety-critical' may have governorApproved=true unless humanSignOffBy is non-empty.")
+    (:meaning "Safety gate enforcement"))
+
+  (class :forestry-operations-isco-6210/FellingOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-operations-isco-6210/DomainGovernedArtifact])
+    (:primary-key :forestry-operations-isco-6210/operationId)
+    (:required [:forestry-operations-isco-6210/operationId :forestry-operations-isco-6210/targetSpecies :forestry-operations-isco-6210/estimatedVolumeCubicMeters :forestry-operations-isco-6210/riskLevel :forestry-operations-isco-6210/governorApproved :forestry-operations-isco-6210/humanSignOffBy :forestry-operations-isco-6210/executedAt :forestry-operations-isco-6210/standId])
+    (:invariant "Every HarvestRecord must be linked to exactly one FellingOperation, and that operation must have executedAt set.")
+    (:meaning "Audit trail integrity"))
+
+  (class :forestry-operations-isco-6210/HarvestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-operations-isco-6210/DomainGovernedArtifact])
+    (:primary-key :forestry-operations-isco-6210/harvestId)
+    (:required [:forestry-operations-isco-6210/harvestId :forestry-operations-isco-6210/totalVolumeCubicMeters :forestry-operations-isco-6210/speciesBreakdown :forestry-operations-isco-6210/qualityGrade :forestry-operations-isco-6210/complianceVerified :forestry-operations-isco-6210/recordedAt :forestry-operations-isco-6210/operationId])
+    (:invariant "A ForestryStand with an active EnvironmentalCompliance assessment where remediationRequired=true must not have any dispatched RobotTaskAssig")
+    (:meaning "Environmental obligation"))
+
+  (class :forestry-operations-isco-6210/EnvironmentalCompliance
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-operations-isco-6210/DomainGovernedArtifact])
+    (:primary-key :forestry-operations-isco-6210/complianceId)
+    (:required [:forestry-operations-isco-6210/complianceId :forestry-operations-isco-6210/assessmentType :forestry-operations-isco-6210/findings :forestry-operations-isco-6210/violationCount :forestry-operations-isco-6210/remediationRequired :forestry-operations-isco-6210/assessedAt :forestry-operations-isco-6210/standId])
+    (:invariant "At most one ForestryGovernorPolicy with gateLevel 'mandatory-human-signoff' may be active for a given appliesToTaskType.")
+    (:meaning "Governor rule consistency"))
+
+  (class :forestry-operations-isco-6210/RobotTaskAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-operations-isco-6210/DomainGovernedArtifact])
+    (:primary-key :forestry-operations-isco-6210/taskId)
+    (:required [:forestry-operations-isco-6210/taskId :forestry-operations-isco-6210/taskType :forestry-operations-isco-6210/robotId :forestry-operations-isco-6210/priority :forestry-operations-isco-6210/dispatched :forestry-operations-isco-6210/governorGateStatus :forestry-operations-isco-6210/assignedAt :forestry-operations-isco-6210/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An assignment of a specific task to the forestry robot, proposed by the actor and gated by the governor before dispatch."))
+
+  (class :forestry-operations-isco-6210/ForestryGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:forestry-operations-isco-6210/DomainGovernedArtifact])
+    (:primary-key :forestry-operations-isco-6210/policyId)
+    (:required [:forestry-operations-isco-6210/policyId :forestry-operations-isco-6210/policyName :forestry-operations-isco-6210/gateLevel :forestry-operations-isco-6210/appliesToTaskType :forestry-operations-isco-6210/active :forestry-operations-isco-6210/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy rule within the Forestry Governor that determines whether an action requires human sign-off or can proceed autonomously."))
+
+  (relation :forestry-operations-isco-6210/standContainsFellingOperation
+    (:from :forestry-operations-isco-6210/ForestryStand)
+    (:to :forestry-operations-isco-6210/FellingOperation)
+    (:foreign-key :forestry-operations-isco-6210/standId))
+
+  (relation :forestry-operations-isco-6210/fellingOperationYieldsHarvest
+    (:from :forestry-operations-isco-6210/FellingOperation)
+    (:to :forestry-operations-isco-6210/HarvestRecord)
+    (:foreign-key :forestry-operations-isco-6210/operationId))
+
+  (relation :forestry-operations-isco-6210/standSubjectToCompliance
+    (:from :forestry-operations-isco-6210/ForestryStand)
+    (:to :forestry-operations-isco-6210/EnvironmentalCompliance)
+    (:foreign-key :forestry-operations-isco-6210/standId))
+
+  (relation :forestry-operations-isco-6210/robotTaskAssignedToStand
+    (:from :forestry-operations-isco-6210/RobotTaskAssignment)
+    (:to :forestry-operations-isco-6210/ForestryStand)
+    (:foreign-key :forestry-operations-isco-6210/taskId))
+
+  (relation :forestry-operations-isco-6210/governorPolicyGatesTask
+    (:from :forestry-operations-isco-6210/ForestryGovernorPolicy)
+    (:to :forestry-operations-isco-6210/RobotTaskAssignment)
+    (:foreign-key :forestry-operations-isco-6210/policyId))
+
+  (action :forestry-operations-isco-6210/approve-felling-operation
+    (:target :forestry-operations-isco-6210/FellingOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Human sign-off action that approves a safety-critical felling operation after governor gating."))
+
+  (action :forestry-operations-isco-6210/dispatch-robot-task
+    (:target :forestry-operations-isco-6210/RobotTaskAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches an approved robot task to the forestry robot for execution."))
+
+  (action :forestry-operations-isco-6210/record-harvest
+    (:target :forestry-operations-isco-6210/HarvestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the timber volume and quality from a completed felling operation."))
+
+  (action :forestry-operations-isco-6210/file-compliance-assessment
+    (:target :forestry-operations-isco-6210/EnvironmentalCompliance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Files an environmental-compliance assessment against a forest stand."))
+
+  (action :forestry-operations-isco-6210/update-governor-policy
+    (:target :forestry-operations-isco-6210/ForestryGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies a governor policy rule to change gate levels or task-type applicability."))
+
+)
