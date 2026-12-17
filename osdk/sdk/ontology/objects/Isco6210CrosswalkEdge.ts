@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RobotTaskAssignment } from './RobotTaskAssignment.js';
+import type { Isco6210ConceptNode } from './Isco6210ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ForestryGovernorPolicy {
+export namespace Isco6210CrosswalkEdge {
   export type PropertyKeys =
-    | 'active'
-    | 'appliesToTaskType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gateLevel'
     | 'governanceStatus'
-    | 'lastModifiedAt'
-    | 'policyId'
-    | 'policyName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatedTasks: RobotTaskAssignment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6210ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AppliesToTaskType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly appliesToTaskType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +76,39 @@ export namespace ForestryGovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'GateLevel'
-     */
-    readonly gateLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ForestryGovernorPolicy {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ForestryGovernorPolicy, ForestryGovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6210CrosswalkEdge, Isco6210CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ForestryGovernorPolicy.Props = keyof ForestryGovernorPolicy.Props,
-  > = $Osdk.Instance<ForestryGovernorPolicy, OPTIONS, K>;
+    K extends keyof Isco6210CrosswalkEdge.Props = keyof Isco6210CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6210CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ForestryGovernorPolicy.Props = keyof ForestryGovernorPolicy.Props,
+    K extends keyof Isco6210CrosswalkEdge.Props = keyof Isco6210CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ForestryGovernorPolicy extends $ObjectTypeDefinition {
+export interface Isco6210CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ForestryGovernorPolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Isco6210CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ForestryGovernorPolicy.ObjectSet;
-    props: ForestryGovernorPolicy.Props;
-    linksType: ForestryGovernorPolicy.Links;
-    strictProps: ForestryGovernorPolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'ForestryGovernorPolicy';
-    description: 'A policy rule within the Forestry Governor that determines whether an action requires human sign-off or can proceed autonomously.';
-    displayName: 'Forestry Governor Policy';
+    objectSet: Isco6210CrosswalkEdge.ObjectSet;
+    props: Isco6210CrosswalkEdge.Props;
+    linksType: Isco6210CrosswalkEdge.Links;
+    strictProps: Isco6210CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6210CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6210 concepts to external registries.';
+    displayName: 'ISCO-6210 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,42 @@ export interface ForestryGovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatedTasks: $ObjectMetadata.Link<RobotTaskAssignment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6210ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'CanonicalTargetId'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AppliesToTaskType'
+       *   display name: 'ConceptNodeId'
        */
-      appliesToTaskType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +211,39 @@ export interface ForestryGovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GateLevel'
-       */
-      gateLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'MappingRelation'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'OntologyVerificationState'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'RepositoryAnchorId'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ForestryGovernorPolicy extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ForestryGovernorPolicy';
+    rid: 'ri.Isco6210CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ForestryGovernorPolicy = {
+export const Isco6210CrosswalkEdge = {
   type: 'object',
-  apiName: 'ForestryGovernorPolicy',
+  apiName: 'Isco6210CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ForestryGovernorPolicy',
+    rid: 'ri.Isco6210CrosswalkEdge',
   },
-} satisfies ForestryGovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as ForestryGovernorPolicy;
+} satisfies Isco6210CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6210CrosswalkEdge;
