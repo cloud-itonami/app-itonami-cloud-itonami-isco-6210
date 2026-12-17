@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6210" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-621-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.forestryoperationsisco6210" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6210" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6210" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Independent Forestry Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an independent forestry operator where a robot performs stand surveying, felling-support and replanting-assist tasks under a governor-gated actor, with the operator retaining their own ha" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/forestry-operations-isco-6210-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6210 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6210: cloud-itonami-isco-6210" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6210ToRepositoryAnchor",
+    "fromObject": "Isco6210SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6210ToCanonicalParent",
+    "fromObject": "Isco6210SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6210-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ForestryStand": "standId",
-  "FellingOperation": "operationId",
-  "HarvestRecord": "harvestId",
-  "EnvironmentalCompliance": "complianceId",
-  "RobotTaskAssignment": "taskId",
-  "ForestryGovernorPolicy": "policyId"
+  "Isco6210SchemeEntry": "schemeEntryId",
+  "Isco6210ConceptNode": "conceptNodeId",
+  "Isco6210CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6210Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "approve-felling-operation": {
-    "objectType": "FellingOperation",
-    "primaryKey": "operationId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6210SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "dispatch-robot-task": {
-    "objectType": "RobotTaskAssignment",
-    "primaryKey": "taskId"
+  "register-concept-node": {
+    "objectType": "Isco6210ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-harvest": {
-    "objectType": "HarvestRecord",
-    "primaryKey": "harvestId"
-  },
-  "file-compliance-assessment": {
-    "objectType": "EnvironmentalCompliance",
-    "primaryKey": "complianceId"
-  },
-  "update-governor-policy": {
-    "objectType": "ForestryGovernorPolicy",
-    "primaryKey": "policyId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6210CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

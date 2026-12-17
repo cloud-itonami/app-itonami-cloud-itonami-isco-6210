@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace dispatchRobotTask {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assignedAt: {
-      displayName: 'AssignedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +29,11 @@ export namespace dispatchRobotTask {
       nullable: false;
       type: 'timestamp';
     };
-    dispatched: {
-      displayName: 'Dispatched';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,38 +53,32 @@ export namespace dispatchRobotTask {
       nullable: false;
       type: 'string';
     };
-    governorGateStatus: {
-      displayName: 'GovernorGateStatus';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    policyId: {
-      displayName: 'PolicyId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    priority: {
-      displayName: 'Priority';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    robotId: {
-      displayName: 'RobotId';
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    taskId: {
-      displayName: 'TaskId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    taskType: {
-      displayName: 'TaskType';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -98,14 +98,16 @@ export namespace dispatchRobotTask {
   };
 
   /**
-   * Dispatches an approved robot task to the forestry robot for execution.
+   * Record a verified crosswalk edge from ISCO-6210.
    */
   export interface Params {
-    readonly assignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dispatched?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,17 +115,15 @@ export namespace dispatchRobotTask {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorGateStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly policyId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly priority: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly robotId: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly taskId: ActionParam.PrimitiveType<'string'>;
-
-    readonly taskType: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace dispatchRobotTask {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Dispatches an approved robot task to the forestry robot for execution.
+     * Record a verified crosswalk edge from ISCO-6210.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: dispatchRobotTask.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<dispatchRobotTask.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Dispatches an approved robot task to the forestry robot for execution.
+ * Record a verified crosswalk edge from ISCO-6210.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assignedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"boolean">} [dispatched]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorGateStatus]
- * @param {ActionParam.PrimitiveType<"string">} [policyId]
- * @param {ActionParam.PrimitiveType<"integer">} priority
- * @param {ActionParam.PrimitiveType<"string">} robotId
- * @param {ActionParam.PrimitiveType<"string">} taskId
- * @param {ActionParam.PrimitiveType<"string">} taskType
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface dispatchRobotTask extends ActionDefinition<dispatchRobotTask.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'dispatchRobotTask';
-    description: 'Dispatches an approved robot task to the forestry robot for execution.';
-    displayName: 'Dispatch Robot Task';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-6210.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      RobotTaskAssignment: {
+      Isco6210CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: dispatchRobotTask.ParamsDefinition;
-    rid: 'ri.action.dispatch-robot-task';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'dispatch-robot-task';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: dispatchRobotTask.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'dispatchRobotTask';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'dispatch-robot-task';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const dispatchRobotTask: dispatchRobotTask = {
-  apiName: 'dispatchRobotTask',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'dispatch-robot-task',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

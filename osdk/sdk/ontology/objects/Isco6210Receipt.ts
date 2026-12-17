@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ForestryStand } from './ForestryStand.js';
-import type { ForestryGovernorPolicy } from './ForestryGovernorPolicy.js';
+import type { Isco6210SchemeEntry } from './Isco6210SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RobotTaskAssignment {
+export namespace Isco6210Receipt {
   export type PropertyKeys =
-    | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dispatched'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorGateStatus'
-    | 'policyId'
-    | 'priority'
-    | 'robotId'
-    | 'taskId'
-    | 'taskType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedTasks: ForestryStand.ObjectSet;
-    readonly governingPolicy: $SingleLinkAccessor<ForestryGovernorPolicy>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6210SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Dispatched'
-     */
-    readonly dispatched: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +70,39 @@ export namespace RobotTaskAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorGateStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorGateStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'ReceiptId'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RootCid'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskType'
+     *   display name: 'StorageBackend'
      */
-    readonly taskType: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,38 +115,44 @@ export namespace RobotTaskAssignment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RobotTaskAssignment, RobotTaskAssignment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6210Receipt, Isco6210Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotTaskAssignment.Props = keyof RobotTaskAssignment.Props,
-  > = $Osdk.Instance<RobotTaskAssignment, OPTIONS, K>;
+    K extends keyof Isco6210Receipt.Props = keyof Isco6210Receipt.Props,
+  > = $Osdk.Instance<Isco6210Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotTaskAssignment.Props = keyof RobotTaskAssignment.Props,
+    K extends keyof Isco6210Receipt.Props = keyof Isco6210Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RobotTaskAssignment extends $ObjectTypeDefinition {
+export interface Isco6210Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RobotTaskAssignment';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isco6210Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RobotTaskAssignment.ObjectSet;
-    props: RobotTaskAssignment.Props;
-    linksType: RobotTaskAssignment.Links;
-    strictProps: RobotTaskAssignment.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'RobotTaskAssignment';
-    description: 'An assignment of a specific task to the forestry robot, proposed by the actor and gated by the governor before dispatch.';
-    displayName: 'Robot Task Assignment';
+    objectSet: Isco6210Receipt.ObjectSet;
+    props: Isco6210Receipt.Props;
+    linksType: Isco6210Receipt.Links;
+    strictProps: Isco6210Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6210Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6210.';
+    displayName: 'ISCO-6210 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,30 @@ export interface RobotTaskAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTasks: $ObjectMetadata.Link<ForestryStand, true>;
-      governingPolicy: $ObjectMetadata.Link<ForestryGovernorPolicy, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco6210SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Dispatched'
-       */
-      dispatched: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +205,39 @@ export interface RobotTaskAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorGateStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      governorGateStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'ReceiptId'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'RepositoryAnchorId'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RootCid'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'SchemeEntryId'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskType'
+       *   display name: 'StorageBackend'
        */
-      taskType: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,22 +250,28 @@ export interface RobotTaskAssignment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RobotTaskAssignment';
+    rid: 'ri.Isco6210Receipt';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RobotTaskAssignment = {
+export const Isco6210Receipt = {
   type: 'object',
-  apiName: 'RobotTaskAssignment',
+  apiName: 'Isco6210Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RobotTaskAssignment',
+    rid: 'ri.Isco6210Receipt',
   },
-} satisfies RobotTaskAssignment & { internalDoNotUseMetadata: { rid: string } } as RobotTaskAssignment;
+} satisfies Isco6210Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6210Receipt;
